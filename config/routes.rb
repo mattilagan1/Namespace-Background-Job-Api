@@ -7,4 +7,17 @@ Rails.application.routes.draw do
 
   # Defines the root path route ("/")
   # root "posts#index"
+
+  # namespaced products controller
+  namespace :api do
+    namespace :v1 do
+      get "/products" => "products#index"
+      post "/products" => "products#create"
+      get "/products/:id" => "products#show"
+      put "/products/:id" => "products#update"
+      delete "/products/:id" => "products#destroy"
+
+      resources :products, only: [:index, :create]
+    end
+  end
 end
